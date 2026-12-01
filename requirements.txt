@@ -1,0 +1,7 @@
+
+pymupdf
+numpy
+sentence-transformers
+fastapi
+uvicorn
+python-multipart
