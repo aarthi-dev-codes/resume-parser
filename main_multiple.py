@@ -87,15 +87,12 @@ async def upload_resumes(
         model
     )
 
-    # Return API response
-    return {
-        "message": "Resume extraction and ranking completed successfully",
+     # Return API response
+     return {
+        "message": "Resume ranking completed successfully",
         "total_files": len(extracted_resumes),
-        "job_description": job_description,
-        "extracted_resumes": extracted_resumes,
         "ranked_candidates": ranked_results
     }
-
 
 # Custom Swagger file upload display
 def custom_openapi():
