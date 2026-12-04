@@ -1,82 +1,130 @@
-# Resume Parser and Job Description Matching System
+# Resume Parser & Candidate Ranking System
 
-A Python-based application that extracts information from multiple PDF resumes and ranks candidates based on their semantic similarity to a given Job Description (JD).
+An AI-powered Resume Parser and Candidate Ranking System that extracts information from multiple PDF resumes and ranks candidates based on their similarity to a given job description.
 
 ## Project Overview
 
-The system helps compare multiple resumes against a job description. It extracts resume information, processes the content, and calculates semantic similarity scores to rank candidates.
+This project helps simplify the initial resume screening process.
+
+Users can upload multiple PDF resumes and enter a job description. The system extracts resume information, processes the content, calculates semantic similarity scores, and ranks candidates based on their relevance to the job description.
 
 ## Features
 
-- Extract text from PDF resumes using PyMuPDF.
-- Identify candidate details such as name, email, and phone number.
-- Organize extracted information into sections.
-- Upload multiple PDF resumes through a FastAPI endpoint.
-- Compare resumes with a given Job Description.
-- Generate semantic similarity scores and candidate rankings.
+- Upload multiple PDF resumes.
+- Extract text from PDF resumes.
+- Organize extracted resume information.
+- Accept job descriptions as input.
+- Calculate semantic similarity using Sentence Transformers.
+- Rank candidates based on similarity scores.
+- Display candidate rankings through a Streamlit dashboard.
+- Download candidate ranking results as a CSV file.
+- Validate empty inputs and invalid file uploads.
 
 ## Technologies Used
 
-- Python
-- FastAPI
-- PyMuPDF
-- Sentence Transformers
-- NumPy
-- JSON
-
-## Project Files
-
-| File | Description |
+| Technology | Purpose |
 |---|---|
-| `extract_mr.py` | Extracts and organizes information from PDF resumes. |
-| `semantic_score.py` | Calculates semantic similarity and ranks candidates. |
-| `main_multiple.py` | Provides the FastAPI endpoint for uploading resumes and a Job Description. |
-| `requirements.txt` | Lists the Python dependencies required for the project. |
+| Python | Core programming language |
+| PyMuPDF | PDF text extraction |
+| Pandas | Data handling |
+| NLP | Text processing |
+| Sentence Transformers | Semantic embeddings |
+| NumPy | Similarity calculations |
+| FastAPI | Backend API |
+| Streamlit | Frontend dashboard |
+| Requests | Frontend and API communication |
 
+## Project Structure
+Resume-Parser/
+│
+├── README.md
+├── requirements.txt
+│
+└── back_up/
+    ├── frontend.py
+    ├── main_multiple.py
+    ├── extract_mr.py
+    ├── semantic_score.py
+    ├── sample resumes
+    └── project data files
 ## How It Works
 
-1. Upload multiple PDF resumes.
-2. Enter a Job Description.
-3. Extract text and candidate information from the resumes.
-4. Generate embeddings using a Sentence Transformer model.
-5. Calculate semantic similarity scores.
-6. Rank candidates based on their similarity scores.
-7. Return the results as JSON through the API.
+1. The user uploads multiple PDF resumes through the frontend.
+2. The frontend sends the resumes and job description to the FastAPI backend.
+3. The backend extracts text from the uploaded resumes.
+4. The extracted information is processed.
+5. Sentence Transformers generates semantic embeddings.
+6. Cosine similarity is used to compare resume content with the job description.
+7. Candidates are ranked according to their similarity scores.
+8. The results are displayed in the Streamlit dashboard.
+9. Users can download the ranking results as a CSV file.
 
-## Installation
+## Installation and Setup
 
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-Install the dependencies:
+### 2. Navigate to the backend and frontend folder
 
 ```bash
-pip install -r requirements.txt
+cd back_up
 ```
 
-## Run the API
+### 3. Install required packages
+pip install -r requirements.txt
 
-Navigate to the folder containing `main_multiple.py` and run:
+### 4. Start the FastAPI backend
+
+Open a terminal inside the `back_up` folder:
 
 ```bash
 uvicorn main_multiple:app --reload
 ```
 
-Open Swagger UI:
+Backend URL:
 
-```text
-http://127.0.0.1:8000/docs
+`http://127.0.0.1:8000`
+
+API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 5. Start the Streamlit frontend
+
+Open another terminal in the same `back_up` folder:
+
+```bash
+streamlit run frontend.py
 ```
 
-Use the `/upload-resumes` endpoint to upload PDF resumes and provide a Job Description.
+The frontend will open in your browser, usually at:
 
-## Note
+`http://localhost:8501`
 
-The similarity score represents semantic similarity between a resume and a Job Description. It is not a guarantee of candidate suitability.
+## Example Usage
 
-## Author
+1. Open the Resume Parser dashboard.
+2. Upload one or more PDF resumes.
+3. Enter a job description.
+4. Click the ranking button.
+5. View the ranked candidates and similarity scores.
+6. Download the results as a CSV file.
 
-Developed as a Resume Parser and Job Description Matching project using Python.
+## Important Note
+
+The similarity score represents how closely a resume matches the given job description based on semantic similarity. It is not a hiring probability or a guarantee of candidate suitability.
+
+## Future Enhancements
+
+- Matched and missing skill identification.
+- Candidate comparison and filtering.
+- Improved resume information extraction.
+- Database integration.
+- Deployment as a web application.
+
+## Project Objective
+
+To develop a practical resume screening application that combines Natural Language Processing, semantic similarity, and API integration to help organize and rank multiple resumes against job descriptions.
