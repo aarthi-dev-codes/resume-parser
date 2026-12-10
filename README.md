@@ -33,20 +33,18 @@ Users can upload multiple PDF resumes and enter a job description. The system ex
 | FastAPI | Backend API |
 | Streamlit | Frontend dashboard |
 | Requests | Frontend and API communication |
-
-## Project Structure
+| all-MiniLM-L6-v2 | Pretrained model for generating semantic embeddings |
+| Uvicorn | Runs the FastAPI application |
 Resume-Parser/
 │
+├── .gitignore
 ├── README.md
 ├── requirements.txt
-│
-└── back_up/
-    ├── frontend.py
-    ├── main_multiple.py
-    ├── extract_mr.py
-    ├── semantic_score.py
-    ├── sample resumes
-    └── project data files
+├── frontend.py
+├── main_multiple.py
+├── extract_mr.py
+├── semantic_score.py
+└── AI-Powered Resume Parser and Candidate Ranking System.pdf
 ## How It Works
 
 1. The user uploads multiple PDF resumes through the frontend.
@@ -59,50 +57,37 @@ Resume-Parser/
 8. The results are displayed in the Streamlit dashboard.
 9. Users can download the ranking results as a CSV file.
 
+
+
 ## Installation and Setup
 
 ### 1. Clone the repository
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
+git clone https://github.com/aarthi-dev-codes/resume-parser
 
-### 2. Navigate to the backend and frontend folder
+### 2. Navigate to the project folder
 
-```bash
-cd back_up
-```
+cd resume-parser
 
 ### 3. Install required packages
+
 pip install -r requirements.txt
 
 ### 4. Start the FastAPI backend
 
-Open a terminal inside the `back_up` folder:
-
-```bash
 uvicorn main_multiple:app --reload
-```
 
-Backend URL:
+Backend URL: http://127.0.0.1:8000
 
-`http://127.0.0.1:8000`
-
-API documentation:
-
-`http://127.0.0.1:8000/docs`
+API Documentation: http://127.0.0.1:8000/docs
 
 ### 5. Start the Streamlit frontend
 
-Open another terminal in the same `back_up` folder:
+Open another terminal in the project folder:
 
-```bash
 streamlit run frontend.py
-```
 
-The frontend will open in your browser, usually at:
-
-`http://localhost:8501`
+Frontend URL: http://localhost:8501
 
 ## Example Usage
 
